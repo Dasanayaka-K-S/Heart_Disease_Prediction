@@ -31,4 +31,4 @@ prediction = model.predict(input_scaled)
 if prediction[0] == 1:
     print("Heart Disease Detected")
 else:
-    print("No Heart Disease Detected")
+    print("No Heart Disease Detected") 
