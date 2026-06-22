@@ -83,3 +83,27 @@ rf_acc = accuracy_score(y_test, rf.predict(X_test))*100
 print(f"Logistic Regression: {lr_acc:.2f}%")
 print(f"KNN: {knn_acc:.2f}%")
 print(f"Random Forest: {rf_acc:.2f}%")
+
+
+#                                     Performance Metrics
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+models = {
+    "Logistic Regression": lr,
+    "KNN": knn,
+    "Random Forest": rf
+}
+
+for name, model in models.items():
+    y_pred = model.predict(X_test)
+
+    accuracy = accuracy_score(y_test, y_pred)
+    precision = precision_score(y_test, y_pred)
+    recall = recall_score(y_test, y_pred)
+    f1 = f1_score(y_test, y_pred)
+
+    print(f"\n{name}")
+    print(f"Accuracy : {accuracy:.4f}")
+    print(f"Precision: {precision:.4f}")
+    print(f"Recall   : {recall:.4f}")
+    print(f"F1 Score : {f1:.4f}")
