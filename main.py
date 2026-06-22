@@ -6,6 +6,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import confusion_matrix
+import seaborn as sns
+import matplotlib.pyplot as plt
 
 
 df = pd.read_csv("heart.csv")
@@ -33,9 +35,51 @@ print("KNN:", accuracy_score(y_test, knn.predict(X_test)))
 print("Random Forest:", accuracy_score(y_test, rf.predict(X_test)))
 
 
+#                                     Confusion Matrix for Random Forest
 y_pred_rf = rf.predict(X_test)
 
 cm = confusion_matrix(y_test, y_pred_rf)
 
 print("Confusion Matrix (Random Forest):")
 print(cm)
+
+#                                     Heatmap for Confusion Matrix
+sns.heatmap(cm, annot=True, fmt="d")
+plt.title("Random Forest Confusion Matrix")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.show()
+
+
+#                                     Feature Importance for Random Forest
+importances = rf.feature_importances_
+features = df.drop("target", axis=1).columns
+
+plt.figure(figsize=(10,6))
+plt.barh(features, importances)
+plt.title("Feature Importance (Random Forest)")
+plt.show()
+
+
+
+#                                     Model Accuracy Comparison
+models = ["Logistic Regression", "KNN", "Random Forest"]
+accuracy = [
+    accuracy_score(y_test, lr.predict(X_test)),
+    accuracy_score(y_test, knn.predict(X_test)),
+    accuracy_score(y_test, rf.predict(X_test))
+]
+
+plt.bar(models, accuracy)
+plt.title("Model Accuracy Comparison")
+plt.ylabel("Accuracy")
+plt.show()
+
+#                                     Accuracy Scores
+lr_acc = accuracy_score(y_test, lr.predict(X_test))*100
+knn_acc = accuracy_score(y_test, knn.predict(X_test))*100
+rf_acc = accuracy_score(y_test, rf.predict(X_test))*100
+
+print(f"Logistic Regression: {lr_acc:.2f}%")
+print(f"KNN: {knn_acc:.2f}%")
+print(f"Random Forest: {rf_acc:.2f}%")
